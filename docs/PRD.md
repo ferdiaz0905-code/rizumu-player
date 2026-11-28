@@ -14,7 +14,7 @@
 
 ## 1. Problema
 
-Ofrece a los usuarios una experiencia fluida sin publicidad, en una interfaz web sencilla y ordenada donde se pueden armar listas de reproduccón, avanzar, retroceder y mezclar aleatoriamente las canciones con teclas multimedia.
+Los usuarios que buscan una interfaz web ligera para reproducir su música suelen enfrentarse a interfaces recargadas, interrupciones publicitarias o controles limitados que dificultan armar listas y navegar por la cola de reproducción de forma rápida y continua.
 
 ## 2. Usuarios
 
@@ -23,17 +23,18 @@ Ofrece a los usuarios una experiencia fluida sin publicidad, en una interfaz web
 
 ## 3. Objetivo y métrica de éxito
 
-Un usuario busca y encuentra una canción, la puede agregar a una lista de reproducción y comienza a escucharla en menos de 5 segundos.
+Permitir que el usuario encuentre canciones, gestione listas y reproduzca audio de manera fluida y predecible en una aplicación web moderna.
+El usuario busca una canción, la agrega a una lista de reproducción y comienza a escucharla en **menos de 5 segundos**, con 0 errores en consola y sin congelamientos.
 
 ## 4. Alcance del MVP
 
 Entre 5 y 8 funcionalidades que SÍ entran este semestre.
 
-1.Reproducir archivos de audio
-2.Buscar canciones por nombre, artista o álbumes
-3.Crear listas de reproducción.
-4.Reproducción aleatoria de canciones.
-5.Controlar reproduccion.
+1.Reproducir archivos de audio.
+2.Buscar y filtrar canciones por título, artista, álbum o género.
+3.Crear, editar y eliminar listas de reproducción, y agregar o quitar canciones.
+4.Reproduccir aleatoriamente las canciones sin repetirlas hasta completar el ciclo.
+5.Controlar la reproducción mediante teclas multimedia.
 
 ### Funcionalidades → carpetas de `src/` (screaming architecture)
 
@@ -42,8 +43,9 @@ Cada funcionalidad del alcance será una carpeta en `src/`. Nómbralas en inglé
 | Funcionalidad | Carpeta |
 | --- | --- |
 | Catálogo de canciones | `src/songs` |
-| Artistas y álbumes | `src/artist` |
-| Listas de reproducción | `src/playlist` |
+| Artistas y álbumes | `src/artists` |
+| Álbumes / colección | `src/albums` |
+| Listas de reproducción | `src/playlists` |
 | Reproductor y cola | `src/player` |
 | | |
 
@@ -51,7 +53,9 @@ Cada funcionalidad del alcance será una carpeta en `src/`. Nómbralas en inglé
 
 Lo que NO vas a construir.
 
-- Suscripciones, descarga de música, letras sincronizadas en tiempo real,
+- Planes de pago o suscripciones.
+- Descarga offline de archivos de audio desde el reproductor.
+- Letras sincronizadas en tiempo real ni funciones sociales avanzadas.
 
 ## 6. Requisitos funcionales
 
