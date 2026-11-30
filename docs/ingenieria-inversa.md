@@ -8,11 +8,11 @@
 
 ## 1. Estructura (pestaña Elements)
 
-<main>: existe un landmark principal, pero su aria-label se queda obsoleto tras la navegación del lado del cliente (sigue diciendo el nombre de la vista anterior).
+main: existe un landmark principal, pero su aria-label se queda obsoleto tras la navegación del lado del cliente (sigue diciendo el nombre de la vista anterior).
 
-<header>, <nav>, <article>: no se usan de forma consistente. La navegación se implementa con divs y buttons, y el contenido principal (tarjetas de álbumes, listas de pistas) se renderiza dentro de contenedores genéricos como div con data-testid.
+header, nav, article: no se usan de forma consistente. La navegación se implementa con divs y buttons, y el contenido principal (tarjetas de álbumes, listas de pistas) se renderiza dentro de contenedores genéricos como div con data-testid.
 
-El <title> del documento no cambia con la vista: siempre muestra el nombre de la pista en reproducción ([data-testid="entityTitle"]).
+El title del documento no cambia con la vista: siempre muestra el nombre de la pista en reproducción ([data-testid="entityTitle"]).
 
 Layout:
 
@@ -92,7 +92,7 @@ Posiblemente guarda preferencias de UI (volumen, vista de biblioteca).
 
 | # | Hallazgo | Captura |
 | --- | --- | --- |
-| 1 | El <title> de Spotify no cambia con la vista; siempre muestra la pista en reproducción. | !img/01-title-pista.png |
+| 1 | El title de Spotify no cambia con la vista; siempre muestra la pista en reproducción. | !img/01-title-pista.png |
 | 2 | El aria-label del <main> se queda obsoleto tras la navegación SPA. | img/02-main-aria-label.png |
 | 3 | El layout principal usa CSS Grid para las tres áreas (sidebar, main, barra inferior). | img/03-grid-layout.png |
 | 4 | La paleta de colores se basa en #121212 (fondo) y #1ed760 (acento verde). | img/04-paleta-colores.png |
@@ -105,5 +105,7 @@ Posiblemente guarda preferencias de UI (volumen, vista de biblioteca).
 ## 7. Tres mejoras que hice en mi versión (H1.3)
 
 1.Eliminación total del flujo de autenticación: sin cookies sp_dc/sp_key, sin endpoint get_access_token y sin tokens en localStorage. La app arranca directamente en la vista de biblioteca, reduce la superficie de red y elimina la pantalla de login (que además está fuera del alcance de la tarea según las reglas). Esto mejora el rendimiento de carga y simplifica la gestión de estado a solo dos capas (URL + preferencias de UI).
-2.Semántica y accesibilidad reales: usar <header>, <nav>, <main> y <article> de forma consistente, actualizar el aria-label del <main> en cada cambio de vista y un <title> dinámico que refleje la pantalla actual — corrigiendo tres fallos detectados en Spotify.
+
+2.Semántica y accesibilidad reales: usar header, nav, main y article de forma consistente, actualizar el aria-label del main en cada cambio de vista y un title dinámico que refleje la pantalla actual — corrigiendo tres fallos detectados en Spotify.
+
 3.Estado en la URL y diseño tokenizado: rutas limpias y compartibles (/album/:id, /playlist/:id, /search?q=...) mediante history.pushState, y variables CSS en :root (--color-fondo, --color-acento, --espaciado-base, --radio-pildora) con una paleta propia (no la marca de Spotify) para mantener coherencia visual y respetar la regla de "recrear la experiencia, no la marca".
