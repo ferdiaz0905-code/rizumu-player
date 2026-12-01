@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizumu Player · Explorar</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <a href="index.html" class="logo-container">
+                <div class="logo-circle">
+                    <div class="logo-bars">
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                    </div>
+                </div>
+                <span class="logo-text">Rizumu</span>
+            </a>
+        </div>
+        <nav class="header-right">
+            <a href="listado.html" class="header-link active">Explorar</a>
+            <a href="index.html" class="header-link">Inicio</a>
+            <a href="#" class="header-link">Biblioteca</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="explore-header">
+            <h1>Explora nueva música</h1>
+            <p>Descubre géneros, estados de ánimo y experiencias musicales únicas</p>
+        </div>
+
+        <div class="explore-grid">
+            <a href="detalle.html" class="explore-card">
+                <div class="explore-card-bg" style="background: linear-gradient(135deg, #7A00CC, #FDc500);"></div>
+                <div class="explore-card-content"><span class="explore-card-title">Música</span></div>
+            </a>
+            <div class="explore-card">
+                <div class="explore-card-bg" style="background: linear-gradient(135deg, #42047E, #00d4aa);"></div>
+                <div class="explore-card-content"><span class="explore-card-title">Podcasts</span></div>
+            </div>
+            <div class="explore-card">
+                <div class="explore-card-bg" style="background: linear-gradient(135deg, #1a0040, #7A00CC);"></div>
+                <div class="explore-card-content"><span class="explore-card-title">Audiolibros</span></div>
+            </div>
+        </div>
+
+        <div class="genre-section">
+            <h2>Géneros populares</h2>
+            <div class="genre-pills">
+                <span class="genre-pill active">Todos</span>
+                <span class="genre-pill">Reggaetón</span>
+                <span class="genre-pill">Pop Latino</span>
+                <span class="genre-pill">Trap</span>
+                <span class="genre-pill">Rock</span>
+            </div>
+        </div>
+    </main>
+
+    <div class="bottom-player">
+        <div class="player-left">
+            <div class="player-thumb"><img id="playerThumb" src="" alt=""></div>
+            <div class="player-track-info">
+                <div class="player-track-name" id="playerTrackName">Cargando...</div>
+                <div class="player-track-artist" id="playerTrackArtist">Rizumu</div>
+            </div>
+        </div>
+        <div class="player-center">
+            <div class="player-controls">
+                <button class="player-ctrl-btn" onclick="prevTrack()" aria-label="Anterior">⏮</button>
+                <button class="play-pause-btn" id="playPauseBtn" onclick="togglePlayPause()"
+                    aria-label="Reproducir">▶</button>
+                <button class="player-ctrl-btn" onclick="nextTrack()" aria-label="Siguiente">⏭</button>
+            </div>
+            <div class="progress-container">
+                <span class="progress-time" id="currentTime">0:00</span>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-time" id="totalTime">0:00</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>

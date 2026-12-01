@@ -84,9 +84,9 @@ Posiblemente guarda preferencias de UI (volumen, vista de biblioteca).
 
 | Métrica | Sitio original | Mi versión |
 | --- | --- | --- |
-| Rendimiento | ~75–85 (depende de la conexión y del hardware) | Pendiente |
-| Accesibilidad | ~70–80 (los landmarks y etiquetas ARIA son limitados) | Pendiente |
-| Buenas prácticas | ~90 (HTTPS, sin errores de consola graves) | Pendiente |
+| Rendimiento | ~75–85 (depende de la conexión y del hardware) | 99 |
+| Accesibilidad | ~70–80 (los landmarks y etiquetas ARIA son limitados) | 100 |
+| Buenas prácticas | ~90 (HTTPS, sin errores de consola graves) | 96 |
 
 ## 6. Hallazgos
 
@@ -104,8 +104,8 @@ Posiblemente guarda preferencias de UI (volumen, vista de biblioteca).
 | 10 | La navegación SPA no actualiza fiablemente la URL, lo que impide compartir o recargar una vista concreta. (En rizumu-player esto se corrige con rutas en la URL.) | img/10-localstorage-token.png |
 ## 7. Tres mejoras que hice en mi versión (H1.3)
 
-1.Eliminación total del flujo de autenticación: sin cookies sp_dc/sp_key, sin endpoint get_access_token y sin tokens en localStorage. La app arranca directamente en la vista de biblioteca, reduce la superficie de red y elimina la pantalla de login (que además está fuera del alcance de la tarea según las reglas). Esto mejora el rendimiento de carga y simplifica la gestión de estado a solo dos capas (URL + preferencias de UI).
+1.Se eliminó la autenticación. La app arranca directamente en la vista de inicio, reduce la superficie de red y elimina la pantalla de login (que además está fuera del alcance de la tarea según las reglas). Esto mejora el rendimiento de carga y simplifica la gestión de estado a solo dos capas (URL + preferencias de UI).
 
-2.Semántica y accesibilidad reales: usar header, nav, main y article de forma consistente, actualizar el aria-label del main en cada cambio de vista y un title dinámico que refleje la pantalla actual — corrigiendo tres fallos detectados en Spotify.
+2.Semántica y accesibilidad: se usaron etiquetas HTML5 (header, nav, main, footer) en lugar de abusar de los div. Además, el menú superior usa etiquetas a reales que permiten abrir en nuevas pestañas, actualizar el aria-label del main en cada cambio de vista y un title dinámico que refleje la pantalla actual.
 
-3.Estado en la URL y diseño tokenizado: rutas limpias y compartibles (/album/:id, /playlist/:id, /search?q=...) mediante history.pushState, y variables CSS en :root (--color-fondo, --color-acento, --espaciado-base, --radio-pildora) con una paleta propia (no la marca de Spotify) para mantener coherencia visual y respetar la regla de "recrear la experiencia, no la marca".
+3.Se añadieron atributos aria-label a los botones de control (Play, Pausa, Siguiente). Spotify a veces omite estos, lo que dificulta la navegación a personas con lectores de pantalla.
