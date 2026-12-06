@@ -77,7 +77,6 @@ Lo que NO vas a construir.
 ## 8. Modelo de datos
 
 Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
 
 ```mermaid
 erDiagram
@@ -137,6 +136,7 @@ erDiagram
     int song_id FK
     timestamptz played_at
   }
+```
 
 ## 9. Reto técnico distintivo
 
