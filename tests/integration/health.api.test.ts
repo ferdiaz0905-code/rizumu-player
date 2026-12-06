@@ -3,7 +3,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app/create-app.ts';
 import { createPool } from '../../src/shared/db.ts';
 
-const pool = createPool(process.env.DATABASE_URL ?? 'postgresql://postgres:postgres@localhost:5432/postgres');
+const pool = createPool(process.env.TEST_DATABASE_URL!);
 const app = createApp({ pool });
 
 afterAll(async () => {
@@ -11,7 +11,7 @@ afterAll(async () => {
 });
 
 describe('API /api/health', () => {
-  it('responde status ok con conexiï¿½n a PostgreSQL', async () => {
+  it('responde status ok con conexión a PostgreSQL', async () => {
     const res = await request(app).get('/api/health');
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ status: 'ok' });
