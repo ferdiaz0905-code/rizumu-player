@@ -9,7 +9,7 @@
 | Alumno |María Díaz|
 | Proyecto n.º |25|
 | Sitio de referencia |Spotify|
-| Compañero revisor |Julio Amundaray|
+| Compañero revisor |Laura Camacho|
 | URL desplegada | (se completa en el Sprint 5) |
 
 ## 1. Problema
@@ -81,18 +81,15 @@ GitHub dibuja diagramas Mermaid; edita este ejemplo:
 
 ```mermaid
 erDiagram
-  USER ||--o{ PLAY_HISTORY : escucha
   ARTIST ||--o{ ALBUM : publica
   ARTIST ||--o{ SONG : interpreta
-  ALBUM ||--o{ SONG : contiene
-  PLAYLIST ||--|{ PLAYLIST_SONG : incluye
-  SONG ||--o{ PLAYLIST_SONG : aparece_en
-  SONG ||--o{ PLAY_HISTORY : registrada_en
-
-
+  ALBUM ||--o{ SONG : agrupa
+  PLAYLIST ||--o{ PLAYLIST_SONG : contiene
+  SONG ||--o{ PLAYLIST_SONG : pertenece_a
+  SONG ||--o{ PLAY_HISTORY : registra
 
   ARTIST {
-    int id PK
+    serial id PK
     text name
     text genre
     text country
@@ -100,27 +97,28 @@ erDiagram
   }
 
   ALBUM {
-    int id PK
+    serial id PK
     int artist_id FK
     text title
     int release_year
     text cover_url
+    timestamptz created_at
   }
 
   SONG {
-    int id PK
+    serial id PK
     int artist_id FK
     int album_id FK
     text title
     int duration_seconds
     text audio_url
+    text genre
     int play_count
     timestamptz created_at
   }
 
   PLAYLIST {
-    int id PK
-    int user_id FK
+    serial id PK
     text name
     text description
     boolean is_public
@@ -135,16 +133,14 @@ erDiagram
   }
 
   PLAY_HISTORY {
-    int id PK
-    int user_id FK
+    serial id PK
     int song_id FK
     timestamptz played_at
   }
-```
 
 ## 9. Reto técnico distintivo
 
-Cola con lista doble permitiendo navegar hacia adelante y atras en la cola de reproduccion, mezcla Fisher-Yates garantizando permutaciones uniformes y teclas multimedia que permiten la interaccion del usuario con el reproductor web.
+Cola con lista doble permitiendo navegar hacia adelante y atras en la cola de reproducción, mezcla Fisher-Yates garantizando permutaciones uniformes y teclas multimedia que permiten la interacción del usuario con el reproductor web.
 
 ## 10. Riesgos y preguntas abiertas
 
