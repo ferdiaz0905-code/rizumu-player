@@ -10,23 +10,30 @@ Este proyecto usa **screaming architecture** (arquitectura que grita): al abrir 
 
 ## Estructura
 
-```
+```text
 src/
-├── tasks/                  ← FUNCIONALIDAD de ejemplo: reemplázala por las tuyas
-│   ├── task.model.ts       tipos + validación Zod (los usan la API y el frontend)
-│   ├── task.repository.ts  SQL escrito a mano y parametrizado
-│   ├── task.routes.ts      endpoints HTTP de la funcionalidad
-│   ├── task.api.ts         llamadas del frontend a esos endpoints
-│   └── task.view.ts        pantalla (DOM)
-├── shared/                 ← lo técnico y reutilizable, sin reglas de ningún negocio
-│   ├── config.ts  db.ts  logger.ts  http-client.ts  operation-log.ts
-│   ├── structures/         tus estructuras de datos (E3): pila, lista, cola, tabla hash
-│   └── algorithms/         tus algoritmos (E4): ordenamiento, búsqueda, benchmark
-└── app/                    ← arranque: conecta las funcionalidades
-    ├── server.ts           arranca la API y maneja las señales (SIGINT, SIGTERM)
-    ├── create-app.ts       monta las rutas de cada funcionalidad
-    └── web/                index.html, main.ts (arranca las pantallas), styles.css
-```
+├── songs/                  # Catálogo de canciones (modelo, SQL/repositorio, rutas REST y vista)
+│   └── song.model.ts
+├── playlists/              # Listas de reproducción y relación con canciones
+│   └── playlist.model.ts
+├── artists/                # Artistas e intérpretes del catálogo
+│   └── artist.model.ts
+├── albums/                 # Álbumes asociados a artistas
+│   └── album.model.ts
+├── player/                 # Estado y controles del reproductor (cola, shuffle, repetición)
+│   └── player.model.ts
+├── app/                    # Ensamblaje de Express, middlewares globales, /api/health y frontend web
+│   ├── create-app.ts
+│   ├── server.ts
+│   └── web/
+└── shared/                 # Utilidades técnicas reutilizables (BD, logger, config, estructuras y algoritmos)
+    ├── algorithms/
+    ├── structures/
+    ├── config.ts
+    ├── db.ts
+    ├── http-client.ts
+    ├── logger.ts
+    └── operation-log.ts
 
 ## Cómo se ve en un producto real
 

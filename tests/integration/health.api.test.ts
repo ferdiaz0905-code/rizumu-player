@@ -7,9 +7,15 @@ const pool = createPool(process.env.TEST_DATABASE_URL!);
 const app = createApp({ pool });
 
 beforeEach(async () => {
-  await pool.query(
-    'TRUNCATE TABLE play_history, playlist_songs, playlists, songs, albums, artists RESTART IDENTITY CASCADE',
-  );
+  await pool.query(`
+    DO $$
+    BEGIN
+      IF to_regclass('public.play_history') IS NOT NULL THEN
+        TRUNCATE TABLE play_history, playlist_songs, playlists, songs, albums, artists RESTART IDENTITY CASCADE;
+      END IF;
+    END
+    $$;
+  `);
 });
 
 afterAll(async () => {
