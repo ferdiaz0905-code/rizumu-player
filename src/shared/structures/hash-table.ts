@@ -10,24 +10,111 @@
 //
 // Criterio de aceptación: búsqueda en tiempo constante promedio con 10.000 registros.
 
+type Entry<V> = [string, V];
+type Bucket<V> = Array<Entry<V>>;
+
+const INITIAL_CAPACITY = 64;
+const MAX_LOAD_FACTOR = 0.75;
+const FNV_OFFSET_BASIS = 0x811c9dc5;
+const FNV_PRIME = 0x01000193;
+
 export class HashTable<V> {
-  set(_key: string, _value: V): void {
-    throw new Error('Pendiente: H3.4');
+  private buckets: Array<Bucket<V>>;
+  private count = 0;
+
+  constructor(initialCapacity: number = INITIAL_CAPACITY) {
+    const capacity = Math.max(1, initialCapacity);
+    this.buckets = this.createBuckets(capacity);
   }
 
-  get(_key: string): V | undefined {
-    throw new Error('Pendiente: H3.4');
+  set(key: string, value: V): void {
+    const index = this.hash(key, this.buckets.length);
+    const bucket = this.buckets[index];
+
+    for (let i = 0; i < bucket.length; i += 1) {
+      if (bucket[i][0] === key) {
+        bucket[i][1] = value;
+        return;
+      }
+    }
+
+    bucket.push([key, value]);
+    this.count += 1;
+
+    if (this.count / this.buckets.length > MAX_LOAD_FACTOR) {
+      this.rehash(this.buckets.length * 2);
+    }
   }
 
-  has(_key: string): boolean {
-    throw new Error('Pendiente: H3.4');
+  get(key: string): V | undefined {
+    const entry = this.findEntry(key);
+    return entry ? entry[1] : undefined;
   }
 
-  delete(_key: string): boolean {
-    throw new Error('Pendiente: H3.4');
+  has(key: string): boolean {
+    return this.findEntry(key) !== undefined;
+  }
+
+  delete(key: string): boolean {
+    const index = this.hash(key, this.buckets.length);
+    const bucket = this.buckets[index];
+
+    for (let i = 0; i < bucket.length; i += 1) {
+      if (bucket[i][0] === key) {
+        bucket.splice(i, 1);
+        this.count -= 1;
+        return true;
+      }
+    }
+
+    return false;
   }
 
   get size(): number {
-    throw new Error('Pendiente: H3.4');
+    return this.count;
+  }
+
+  private findEntry(key: string): Entry<V> | undefined {
+    const index = this.hash(key, this.buckets.length);
+    const bucket = this.buckets[index];
+
+    for (let i = 0; i < bucket.length; i += 1) {
+      if (bucket[i][0] === key) {
+        return bucket[i];
+      }
+    }
+
+    return undefined;
+  }
+
+  private rehash(newCapacity: number): void {
+    const previousBuckets = this.buckets;
+    this.buckets = this.createBuckets(newCapacity);
+    this.count = 0;
+
+    for (let i = 0; i < previousBuckets.length; i += 1) {
+      const bucket = previousBuckets[i];
+      for (let j = 0; j < bucket.length; j += 1) {
+        const [key, value] = bucket[j];
+        this.set(key, value);
+      }
+    }
+  }
+
+  private createBuckets(capacity: number): Array<Bucket<V>> {
+    const buckets: Array<Bucket<V>> = [];
+    for (let i = 0; i < capacity; i += 1) {
+      buckets.push([]);
+    }
+    return buckets;
+  }
+
+  private hash(key: string, capacity: number): number {
+    let hash = FNV_OFFSET_BASIS;
+    for (let i = 0; i < key.length; i += 1) {
+      hash ^= key.charCodeAt(i);
+      hash = Math.imul(hash, FNV_PRIME);
+    }
+    return (hash >>> 0) % capacity;
   }
 }
