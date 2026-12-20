@@ -3,6 +3,7 @@
 // Criterio de H8.1: al menos 20 pruebas unitarias en verde al final del semestre.
 import { describe, expect, it } from 'vitest';
 import { DoublyLinkedList } from '../../src/shared/structures/linked-list.js';
+import { Queue } from '../../src/shared/structures/queue.js';
 
 describe('DoublyLinkedList (H3.1)', () => {
   it('append y prepend agregan al final y al inicio', () => {
@@ -55,8 +56,58 @@ describe('DoublyLinkedList (H3.1)', () => {
 });
 
 describe('Queue (H3.3)', () => {
-  it.todo('dequeue devuelve en el mismo orden en que entraron (FIFO)');
-  it.todo('dequeue es O(1) con 100.000 elementos');
+  it('dequeue devuelve en el mismo orden en que entraron (FIFO)', () => {
+    const queue = new Queue<string>();
+
+    expect(queue.size).toBe(0);
+    expect(queue.peek()).toBeUndefined();
+    expect(queue.dequeue()).toBeUndefined();
+
+    queue.enqueue('track-1');
+    queue.enqueue('track-2');
+    queue.enqueue('track-3');
+
+    expect(queue.size).toBe(3);
+    expect(queue.peek()).toBe('track-1');
+
+    expect(queue.dequeue()).toBe('track-1');
+    expect(queue.peek()).toBe('track-2');
+    expect(queue.dequeue()).toBe('track-2');
+    expect(queue.dequeue()).toBe('track-3');
+    expect(queue.dequeue()).toBeUndefined();
+    expect(queue.size).toBe(0);
+  });
+
+  it('dequeue es O(1) con 100.000 elementos', () => {
+    const queue = new Queue<number>();
+    const total = 100_000;
+
+    const enqueueStart = performance.now();
+    for (let i = 0; i < total; i += 1) {
+      queue.enqueue(i);
+    }
+    const enqueueMs = performance.now() - enqueueStart;
+
+    let first: number | undefined;
+    let last: number | undefined;
+    let count = 0;
+
+    const dequeueStart = performance.now();
+    for (let i = 0; i < total; i += 1) {
+      const value = queue.dequeue();
+      if (count === 0) first = value;
+      last = value;
+      count += 1;
+    }
+    const dequeueMs = performance.now() - dequeueStart;
+
+    expect(count).toBe(total);
+    expect(first).toBe(0);
+    expect(last).toBe(total - 1);
+    expect(queue.size).toBe(0);
+    expect(enqueueMs).toBeLessThan(2000);
+    expect(dequeueMs).toBeLessThan(2000);
+  });
 });
 
 describe('HashTable (H3.4)', () => {
