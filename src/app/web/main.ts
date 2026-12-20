@@ -86,7 +86,7 @@ function removeTrack(id: string): void {
 function render(): void {
     root.innerHTML = '';
 
-    const heading = document.createElement('h1');
+    const heading = document.createElement('h2');
     heading.textContent = 'Rizumu Player — Cola (H3.2 Undo/Redo)';
 
     const controls = document.createElement('div');
