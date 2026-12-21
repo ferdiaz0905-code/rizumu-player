@@ -3,6 +3,10 @@
 //
 // Reto: que `dequeue` sea O(1). Pista: un arreglo con `shift()` NO es O(1).
 // Si tu producto necesita prioridad, implementa un montículo (heap) binario.
+interface QueueNode<T> {
+  value: T;
+  next: QueueNode<T> | null;
+}
 
 interface QueueNode<T> {
   value: T;

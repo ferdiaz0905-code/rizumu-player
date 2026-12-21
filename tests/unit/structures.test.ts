@@ -96,6 +96,22 @@ describe('Queue (H3.3)', () => {
     }
     const dequeueMs = performance.now() - dequeueStart;
 
+    let first: number | undefined;
+    let last: number | undefined;
+    let count = 0;
+
+    const dequeueStart = performance.now();
+    for (let i = 0; i < total; i += 1) {
+      const value = queue.dequeue();
+      if (count === 0) first = value;
+      last = value;
+      count += 1;
+    }
+    const dequeueMs = performance.now() - dequeueStart;
+
+    expect(count).toBe(total);
+    expect(first).toBe(0);
+    expect(last).toBe(total - 1);
     expect(queue.size).toBe(0);
     expect(enqueueMs).toBeLessThan(2000);
     expect(dequeueMs).toBeLessThan(2000);
