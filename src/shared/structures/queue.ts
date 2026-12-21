@@ -8,6 +8,11 @@ interface QueueNode<T> {
   next: QueueNode<T> | null;
 }
 
+interface QueueNode<T> {
+  value: T;
+  next: QueueNode<T> | null;
+}
+
 export class Queue<T> {
   private head: QueueNode<T> | null = null;
   private tail: QueueNode<T> | null = null;
