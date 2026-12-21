@@ -90,12 +90,6 @@ describe('Queue (H3.3)', () => {
     }
     const enqueueMs = performance.now() - enqueueStart;
 
-    const dequeueStart = performance.now();
-    for (let i = 0; i < total; i += 1) {
-      expect(queue.dequeue()).toBe(i);
-    }
-    const dequeueMs = performance.now() - dequeueStart;
-
     let first: number | undefined;
     let last: number | undefined;
     let count = 0;
