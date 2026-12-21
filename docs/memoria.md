@@ -11,9 +11,9 @@ Adaptación a Rizumu Player (H3.5):
 
 ## Capturas
 
-- **Antes (baseline):** `![Antes de cargar 10.000 registros](./assets/h3-5-before.jpg)`
-- **Después de cargar 10.000 registros:** `![Después de cargar 10.000 registros](./assets/h3-5-after.jpg)`
-- **Tras limpiar y ejecutar GC:** `![Después de liberar y recolectar basura](./assets/h3-5-after-gc.jpg)`
+- **Antes (baseline):** `![Antes de cargar 10.000 registros](./assets/h3-5-before.png)`
+- **Después de cargar 10.000 registros:** `![Después de cargar 10.000 registros](./assets/h3-5-after.png)`
+- **Tras limpiar y ejecutar GC:** `![Después de liberar y recolectar basura](./assets/h3-5-after-gc.png)`
 
 | Escenario | Registros en memoria | Objetos | Heap snapshot (MB) | Notas |
 | --- | ---: | ---: | ---: | --- |
